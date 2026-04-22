@@ -22,4 +22,4 @@
 
 ## 2026-04-22 18:03 CDT
 - Summary: Replaced inline integration-test schema setup with checked-in migration application and extended the live embedded Postgres round-trip to derived segments, so the test now exercises the real migration path instead of ad hoc SQL.
-- Commit: `PENDING`
+- Commit: `d5bb1ab` `feature: apply checked-in migrations in embedded postgres tests`
