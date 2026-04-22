@@ -29,3 +29,10 @@ func TestProviderContractDoesNotTreatVectorLocatorAsTruth(t *testing.T) {
 		t.Fatalf("expected vector-not-truth error, got %v", err)
 	}
 }
+
+func TestProviderContractRequiresRecordIDForAcceptedWrite(t *testing.T) {
+	err := provider.ValidateWriteResponse(provider.WriteResponse{Accepted: true})
+	if !errors.Is(err, provider.ErrMissingProviderRecordID) {
+		t.Fatalf("expected missing record id error, got %v", err)
+	}
+}

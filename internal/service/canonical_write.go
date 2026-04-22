@@ -20,8 +20,13 @@ func WriteCanonicalNote(writer CanonicalWriter, req api.WriteCanonicalNoteReques
 		Kind:       provider.ArtifactCanonical,
 		Content:    req.Content,
 		Provenance: req.Provenance,
+		SourceID:   req.SourceID,
+		SourceType: req.SourceType,
 	})
 	if err != nil {
+		return api.WriteCanonicalNoteResponse{}, err
+	}
+	if err := provider.ValidateWriteResponse(resp); err != nil {
 		return api.WriteCanonicalNoteResponse{}, err
 	}
 

@@ -9,6 +9,12 @@ import (
 	"agent-memory/internal/testkit"
 )
 
+type badWriter struct{}
+
+func (badWriter) Write(req provider.WriteRequest) (provider.WriteResponse, error) {
+	return provider.WriteResponse{Accepted: true}, nil
+}
+
 func TestProviderPluginExecutionRejectsUnregisteredResolvedTarget(t *testing.T) {
 	router := testkit.ProviderRouter()
 	registry := provider.NewRegistry(nil)
@@ -16,6 +22,18 @@ func TestProviderPluginExecutionRejectsUnregisteredResolvedTarget(t *testing.T) 
 	_, err := service.WriteCanonicalNoteToProvider(router, registry, "local-memory", testkit.CanonicalWriteRequest())
 	if !errors.Is(err, provider.ErrProviderNotRegistered) {
 		t.Fatalf("expected provider not registered error, got %v", err)
+	}
+}
+
+func TestProviderPluginExecutionRejectsDishonestAcceptedResponse(t *testing.T) {
+	router := testkit.ProviderRouter()
+	registry := provider.NewRegistry(map[string]provider.Writer{
+		"plugin://local-memory": badWriter{},
+	})
+
+	_, err := service.WriteCanonicalNoteToProvider(router, registry, "local-memory", testkit.CanonicalWriteRequest())
+	if !errors.Is(err, provider.ErrMissingProviderRecordID) {
+		t.Fatalf("expected missing record id error, got %v", err)
 	}
 }
 
@@ -36,5 +54,8 @@ func TestProviderPluginExecutionRoutesAndWritesCanonicalNote(t *testing.T) {
 	}
 	if recorder.Requests[0].Kind != provider.ArtifactCanonical {
 		t.Fatalf("expected canonical write request, got %#v", recorder.Requests[0])
+	}
+	if recorder.Requests[0].SourceID != "s1" || recorder.Requests[0].SourceType != "chat" {
+		t.Fatalf("expected source metadata to survive provider boundary, got %#v", recorder.Requests[0])
 	}
 }

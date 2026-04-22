@@ -11,5 +11,5 @@ func (r *Recorder) Write(req WriteRequest) (WriteResponse, error) {
 		return WriteResponse{}, err
 	}
 	r.Requests = append(r.Requests, req)
-	return WriteResponse{Accepted: true}, nil
+	return WriteResponse{Accepted: true, RecordID: "recorded-1"}, nil
 }

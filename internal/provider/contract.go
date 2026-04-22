@@ -15,19 +15,23 @@ const (
 var (
 	ErrCanonicalNeedsProvenance = errors.New("canonical writes require provenance")
 	ErrVectorNotTruth           = errors.New("vector locator artifacts cannot be treated as canonical truth")
+	ErrMissingProviderRecordID  = errors.New("provider response requires record id when accepted")
 )
 
-// WriteRequest is a placeholder provider contract request.
+// WriteRequest is the provider contract request for memory-service writes.
 type WriteRequest struct {
 	Kind       ArtifactKind
 	Content    string
 	Provenance map[string]string
+	SourceID   string
+	SourceType string
 }
 
-// WriteResponse is a placeholder provider contract response.
+// WriteResponse is the provider contract response for memory-service writes.
 type WriteResponse struct {
 	Accepted bool
 	Reason   string
+	RecordID string
 }
 
 // ValidateWriteRequest enforces the current provider contract floor.
@@ -37,6 +41,14 @@ func ValidateWriteRequest(req WriteRequest) error {
 	}
 	if req.Kind == ArtifactVector {
 		return ErrVectorNotTruth
+	}
+	return nil
+}
+
+// ValidateWriteResponse enforces minimum provider response honesty.
+func ValidateWriteResponse(resp WriteResponse) error {
+	if resp.Accepted && resp.RecordID == "" {
+		return ErrMissingProviderRecordID
 	}
 	return nil
 }
