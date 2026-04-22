@@ -34,4 +34,4 @@
 
 ## 2026-04-22 18:15 CDT
 - Summary: Added automatic runtime capability detection to the embedded Postgres executor so optional features like pgvector are discovered from the live database instead of being left as manual folklore.
-- Commit: `PENDING`
+- Commit: `4217ec0` `feature: detect store capabilities from runtime`
