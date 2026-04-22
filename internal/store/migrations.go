@@ -61,7 +61,7 @@ func resolvePath(name string) (string, error) {
 		filepath.Join("..", name),
 		filepath.Join("..", "..", name),
 	}
-	for _, candidate in candidates {
+	for _, candidate := range candidates {
 		if _, err := os.Stat(candidate); err == nil {
 			return candidate, nil
 		}
