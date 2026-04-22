@@ -30,4 +30,4 @@
 
 ## 2026-04-22 18:09 CDT
 - Summary: Added explicit store capability gating for optional runtime features like pgvector, so code can ask the configuration what the embedded bundle actually supports instead of relying on undocumented assumptions.
-- Commit: `PENDING`
+- Commit: `6676ca4` `feature: add store capability gating`
