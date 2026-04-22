@@ -4,20 +4,18 @@ import (
 	"errors"
 	"testing"
 
-	"agent-memory/internal/api"
 	"agent-memory/internal/canonical"
 	"agent-memory/internal/provider"
 	"agent-memory/internal/service"
+	"agent-memory/internal/testkit"
 )
 
 func TestCanonicalWriteOrchestrationRejectsInvalidRequestBeforeProvider(t *testing.T) {
 	recorder := &provider.Recorder{}
+	invalid := testkit.CanonicalWriteRequest()
+	invalid.Provenance = nil
 
-	_, err := service.WriteCanonicalNote(recorder, api.WriteCanonicalNoteRequest{
-		SourceID:   "s1",
-		SourceType: "chat",
-		Content:    "fact",
-	})
+	_, err := service.WriteCanonicalNote(recorder, invalid)
 	if !errors.Is(err, canonical.ErrMissingProvenance) {
 		t.Fatalf("expected missing provenance error, got %v", err)
 	}
@@ -29,12 +27,7 @@ func TestCanonicalWriteOrchestrationRejectsInvalidRequestBeforeProvider(t *testi
 func TestCanonicalWriteOrchestrationSendsCanonicalProviderWrite(t *testing.T) {
 	recorder := &provider.Recorder{}
 
-	response, err := service.WriteCanonicalNote(recorder, api.WriteCanonicalNoteRequest{
-		SourceID:   "s1",
-		SourceType: "chat",
-		Content:    "fact",
-		Provenance: map[string]string{"source": "test"},
-	})
+	response, err := service.WriteCanonicalNote(recorder, testkit.CanonicalWriteRequest())
 	if err != nil {
 		t.Fatalf("expected successful canonical write, got %v", err)
 	}

@@ -4,23 +4,16 @@ import (
 	"errors"
 	"testing"
 
-	"agent-memory/internal/api"
 	"agent-memory/internal/provider"
 	"agent-memory/internal/service"
+	"agent-memory/internal/testkit"
 )
 
 func TestProviderPluginExecutionRejectsUnregisteredResolvedTarget(t *testing.T) {
-	router := provider.NewRouter(map[string]string{
-		"local-memory": "plugin://local-memory",
-	})
+	router := testkit.ProviderRouter()
 	registry := provider.NewRegistry(nil)
 
-	_, err := service.WriteCanonicalNoteToProvider(router, registry, "local-memory", api.WriteCanonicalNoteRequest{
-		SourceID:   "s1",
-		SourceType: "chat",
-		Content:    "fact",
-		Provenance: map[string]string{"source": "test"},
-	})
+	_, err := service.WriteCanonicalNoteToProvider(router, registry, "local-memory", testkit.CanonicalWriteRequest())
 	if !errors.Is(err, provider.ErrProviderNotRegistered) {
 		t.Fatalf("expected provider not registered error, got %v", err)
 	}
@@ -28,19 +21,10 @@ func TestProviderPluginExecutionRejectsUnregisteredResolvedTarget(t *testing.T) 
 
 func TestProviderPluginExecutionRoutesAndWritesCanonicalNote(t *testing.T) {
 	recorder := &provider.Recorder{}
-	router := provider.NewRouter(map[string]string{
-		"local-memory": "plugin://local-memory",
-	})
-	registry := provider.NewRegistry(map[string]provider.Writer{
-		"plugin://local-memory": recorder,
-	})
+	router := testkit.ProviderRouter()
+	registry := testkit.ProviderRegistry(recorder)
 
-	response, err := service.WriteCanonicalNoteToProvider(router, registry, "local-memory", api.WriteCanonicalNoteRequest{
-		SourceID:   "s1",
-		SourceType: "chat",
-		Content:    "fact",
-		Provenance: map[string]string{"source": "test"},
-	})
+	response, err := service.WriteCanonicalNoteToProvider(router, registry, "local-memory", testkit.CanonicalWriteRequest())
 	if err != nil {
 		t.Fatalf("expected provider write success, got %v", err)
 	}
