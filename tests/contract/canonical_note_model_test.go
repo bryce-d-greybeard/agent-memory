@@ -5,10 +5,12 @@ import (
 	"testing"
 
 	"agent-memory/internal/canonical"
+	"agent-memory/internal/testkit"
 )
 
 func TestCanonicalNoteModelRequiresProvenance(t *testing.T) {
 	note := canonical.Note{
+		Kind:     canonical.NoteFact,
 		ID:       "n1",
 		SourceID: "s1",
 		Content:  "fact",
@@ -20,12 +22,47 @@ func TestCanonicalNoteModelRequiresProvenance(t *testing.T) {
 	}
 }
 
+func TestCanonicalNoteModelRequiresStructuredProvenance(t *testing.T) {
+	note := canonical.Note{
+		Kind:     canonical.NoteFact,
+		ID:       "n1",
+		SourceID: "s1",
+		Content:  "fact",
+		Provenance: canonical.Provenance{
+			Origin: "chat",
+		},
+	}
+
+	err := note.Validate()
+	if !errors.Is(err, canonical.ErrInvalidProvenance) {
+		t.Fatalf("expected invalid provenance error, got %v", err)
+	}
+}
+
+func TestCanonicalNoteModelRejectsConflictingLineage(t *testing.T) {
+	note := canonical.Note{
+		Kind:        canonical.NoteDecision,
+		ID:          "n2",
+		SourceID:    "s1",
+		Content:     "replacement fact",
+		Provenance:  testkit.CanonicalProvenance(),
+		Supersedes:  []canonical.NoteID{"n1"},
+		Contradicts: []canonical.NoteID{"n1"},
+	}
+
+	err := note.Validate()
+	if !errors.Is(err, canonical.ErrConflictingLineage) {
+		t.Fatalf("expected conflicting lineage error, got %v", err)
+	}
+}
+
 func TestCanonicalNoteModelRepresentsSupersessionExplicitly(t *testing.T) {
 	note := canonical.Note{
+		Kind:       canonical.NoteDecision,
 		ID:         "n2",
 		SourceID:   "s1",
 		Content:    "replacement fact",
-		Provenance: map[string]string{"source": "test"},
+		Provenance: testkit.CanonicalProvenance(),
 		Supersedes: []canonical.NoteID{"n1"},
 	}
 
