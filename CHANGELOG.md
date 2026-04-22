@@ -50,4 +50,4 @@
 
 ## 2026-04-22 18:35 CDT
 - Summary: Added a deterministic vector indexing pipeline contract that renders derived text, hashes it, attaches embedding model/provider/version metadata, and emits validated vector index rows so reindexing and staleness decisions have a real mechanism instead of guesswork.
-- Commit: `PENDING`
+- Commit: `e0c3cf9` `feature: add vector indexing pipeline contract`
