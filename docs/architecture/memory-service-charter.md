@@ -45,12 +45,35 @@ The memory-service layer must answer these questions clearly:
 - what can be summarized, embedded, chunked, or ranked without becoming truth?
 - how do memory providers interact with canonical storage and retrieval?
 - what service APIs expose memory behavior to agents and operators?
+- how does coarse-to-fine retrieval refine broad vector recall into more exact search decisions without lying about certainty?
+
+## Storage and Retrieval Foundation
+
+The storage target for this repository is:
+- embedded PostgreSQL for canonical storage and service-owned schema
+- pgvector for vector-assisted retrieval support
+
+pgvector is not canonical truth.
+It is a locator and ranking aid.
+
+The retrieval direction is coarse-to-fine:
+1. broad candidate recall
+2. candidate expansion and neighborhood walk
+3. refined scoring and narrowing
+4. final service-visible result set with explicit truth labeling
+
+The intended refinement behavior is closer to A* style guided search than a flat top-k vector dump.
+That means retrieval design should preserve room for:
+- frontier expansion
+- heuristic re-ranking
+- backreference-aware narrowing
+- explicit distinction between canonical hits, derived summaries, and planner follow-ups
 
 ## Layer Model
 
-1. canonical truth layer
-2. derived artifact layer
-3. retrieval layer
+1. canonical truth layer backed by embedded PostgreSQL
+2. derived artifact layer, including summaries and embeddings
+3. retrieval layer, including pgvector-assisted coarse recall and refined guided search
 4. provider/service integration layer
 5. service API layer
 
