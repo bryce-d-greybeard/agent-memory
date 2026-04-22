@@ -81,7 +81,7 @@ Target:
 
 ### `internal/canonical/`
 Target:
-- canonical note schemas, provenance, contradiction, supersession
+- canonical record schemas, provenance, contradiction, supersession
 
 ### `internal/derived/`
 Target:

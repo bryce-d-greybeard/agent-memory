@@ -33,11 +33,11 @@ It exists to narrow search space, not to become a truth object by itself.
 
 ### Entities
 Entities are stable semantic anchors that connect related notes, facts, or chunks.
-They help retrieval cluster meaning without replacing canonical notes.
+They help retrieval cluster meaning without replacing canonical records.
 
 ### Chunks
-Chunks are retrieval-oriented slices derived from canonical notes or source material.
-Chunks are not canonical truth unless a canonical note type is explicitly chunk-native.
+Chunks are retrieval-oriented slices derived from canonical records or source material.
+Chunks are not canonical truth unless a canonical record type is explicitly chunk-native.
 
 ### Planner Stage
 A planner may be added later as a second-stage retrieval optimizer.
@@ -48,7 +48,7 @@ It may not replace first-pass retrieval or redefine truth layers.
 
 1. Canonical notes remain the source of truth.
 2. Embeddings and vector indexes are locator layers only.
-3. Retrieval results must preserve backreferences to canonical note IDs or source IDs.
+3. Retrieval results must preserve backreferences to canonical record IDs or source IDs.
 4. Summaries must be marked as derived artifacts.
 5. Ranking must not erase provenance.
 6. Planner output must remain inspectable and non-canonical.
@@ -83,7 +83,7 @@ It may not replace first-pass retrieval or redefine truth layers.
 
 ## Test Frame
 
-- reject retrieval results without canonical note IDs or exact source backreferences
+- reject retrieval results without canonical record IDs or exact source backreferences
 - reject result shapes that blur canonical and derived artifacts
 - reject planner outputs that attempt to write or redefine truth
 - verify that summary hits are explicitly labeled derived

@@ -4,7 +4,7 @@ The next serious phase should stop adding only placeholder structure and begin e
 
 ## First Enforcement Targets
 
-1. canonical note provenance requirement
+1. canonical record provenance requirement
 2. provider rejection of canonical writes without provenance
 3. retrieval result requirement for canonical backreference or exact source reference
 4. explicit classification of summary artifacts as derived
@@ -12,7 +12,7 @@ The next serious phase should stop adding only placeholder structure and begin e
 ## First Real Failing Tests To Add
 
 ### tests/contract/canonical_note_model_test.go
-- fail when canonical note provenance is missing
+- fail when canonical record provenance is missing
 - fail when supersession is silently overwritten instead of represented
 
 ### tests/contract/provider_plugin_contract_test.go
@@ -20,7 +20,7 @@ The next serious phase should stop adding only placeholder structure and begin e
 - fail when vector locator artifacts are treated as truth
 
 ### tests/contract/retrieval_contract_test.go
-- fail when results have neither canonical note ID nor source reference
+- fail when results have neither canonical record ID nor source reference
 - fail when summary hits are not labeled derived
 
 ### tests/failure/provenance_failure_test.go

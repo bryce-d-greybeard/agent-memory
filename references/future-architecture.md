@@ -19,7 +19,7 @@ This document records design constraints that later versions must preserve witho
 ## Vector direction
 
 - pgvector will be a locator layer only.
-- Embeddings must point to canonical note IDs stored in Postgres.
+- Embeddings must point to canonical record IDs stored in Postgres.
 - Vector search must not become the source of truth.
 
 ## Planner direction

@@ -24,7 +24,7 @@ It is the place where the split gets defined and staged.
 ## What Belongs Here
 
 The next phase of this repository should own the memory-service layer above the kernel:
-- canonical note model
+- canonical record model
 - provenance rules
 - retrieval contracts
 - memory plugin contracts built on the kernel
@@ -65,7 +65,7 @@ See:
 2. kernel API boundary documentation
 3. memory service charter
 4. provider plugin contract
-5. canonical note model
+5. canonical record model
 
 ## Rule
 

@@ -102,7 +102,7 @@ Coordinates storage, retrieval, provider routing, and service APIs.
 This is service logic, not kernel supervision.
 
 ### `internal/canonical/`
-Canonical note model and truth-layer rules.
+Canonical record model and truth-layer rules.
 Schemas, validation, provenance requirements, supersession logic, contradiction representation.
 
 ### `internal/retrieval/`
@@ -172,7 +172,7 @@ Touches:
 - `internal/provider/` scaffolding
 - `tests/contract/` scaffolding
 
-### `feature/canonical-note-model`
+### `feature/canonical-record-model`
 Touches:
 - `internal/canonical/`
 - `docs/contracts/`

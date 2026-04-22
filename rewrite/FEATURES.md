@@ -14,7 +14,7 @@ This rewrite is only about building the memory-service repository correctly on t
 
 ## Track B: Core Memory Contracts
 
-3. `feature/canonical-note-model`
+3. `feature/canonical-record-model`
    - Define the canonical truth unit.
 
 4. `feature/provider-plugin-contract`
@@ -35,7 +35,7 @@ This rewrite is only about building the memory-service repository correctly on t
    - Define how service-layer provider routing works above the substrate.
 
 9. `feature/canonical-write-path`
-   - Implement first real canonical note write path with provenance enforcement.
+   - Implement first real canonical record write path with provenance enforcement.
 
 10. `feature/retrieval-read-path`
     - Implement first real retrieval path that preserves backreferences and result classification.
@@ -44,7 +44,7 @@ This rewrite is only about building the memory-service repository correctly on t
 
 1. repo-identity-split
 2. memory-service-charter
-3. canonical-note-model
+3. canonical-record-model
 4. provider-plugin-contract
 5. retrieval-contract
 6. test-harness-foundation

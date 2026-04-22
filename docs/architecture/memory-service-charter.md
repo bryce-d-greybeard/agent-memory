@@ -12,7 +12,7 @@ That decision is already made.
 This repository exists to define and implement the memory-service layer for agents.
 
 It should own:
-- canonical note model
+- canonical record model
 - provenance rules
 - retrieval contracts
 - memory-service APIs

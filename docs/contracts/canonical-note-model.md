@@ -1,4 +1,4 @@
-# Feature Spec: canonical-note-model
+# Feature Spec: canonical-record-model
 
 ## Problem
 
@@ -7,20 +7,20 @@ Without that, storage, retrieval, indexing, and plugin contracts all float on ha
 
 ## Goal
 
-Define the canonical note model for the memory-service layer.
-The note model must be lossless enough to preserve source meaning, provenance, and later retrieval flexibility.
+Define the canonical record model for the memory-service layer.
+The record model must be lossless enough to preserve source meaning, provenance, and later retrieval flexibility.
 
 ## Design Constraints
 
 - summary-first storage is forbidden
-- canonical notes must preserve exact source or exact extracted fact representation
+- canonical records must preserve exact source or exact extracted fact representation
 - provenance is mandatory
-- derived artifacts must point back to canonical note IDs
+- derived artifacts must point back to canonical record IDs
 - vector search is a locator layer only
 
 ## Required Fields
 
-Each canonical note must define, at minimum:
+Each canonical record must define, at minimum:
 - stable note ID
 - source ID
 - source type
@@ -40,7 +40,7 @@ Each canonical note must define, at minimum:
 
 ## Deliverables
 
-- canonical note schema
+- canonical record schema
 - note type taxonomy
 - provenance requirements
 - relation model draft
@@ -48,8 +48,8 @@ Each canonical note must define, at minimum:
 
 ## Acceptance Criteria
 
-- the note model is sufficient to support later chunking and retrieval without losing canonical truth
-- summaries and embeddings clearly depend on canonical notes rather than replacing them
+- the record model is sufficient to support later chunking and retrieval without losing canonical truth
+- summaries and embeddings clearly depend on canonical records rather than replacing them
 - contradictions and supersession are represented explicitly instead of being silently overwritten
 
 ## Scaffolding

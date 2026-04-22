@@ -25,7 +25,7 @@ It defines the structure that later features must plug into.
 Tests derived directly from the written specs:
 - kernel API contract
 - provider plugin contract
-- canonical note model
+- canonical record model
 - retrieval contract
 
 ### 2. Failure Tests
