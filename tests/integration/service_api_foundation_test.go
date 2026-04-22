@@ -7,6 +7,7 @@ import (
 	"agent-memory/internal/api"
 	"agent-memory/internal/canonical"
 	"agent-memory/internal/service"
+	"agent-memory/internal/testkit"
 )
 
 func TestServiceAPIFoundationRejectsCanonicalWriteWithoutProvenance(t *testing.T) {
@@ -27,7 +28,7 @@ func TestServiceAPIFoundationAcceptsValidCanonicalWrite(t *testing.T) {
 		SourceID:   "s1",
 		SourceType: "chat",
 		Content:    "fact",
-		Provenance: map[string]string{"source": "test"},
+		Provenance: testkit.ProvenanceFixture(),
 	}
 
 	if err := service.ValidateCanonicalWriteRequest(req); err != nil {
