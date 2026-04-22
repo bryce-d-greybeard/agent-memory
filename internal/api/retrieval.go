@@ -10,7 +10,7 @@ type RetrievalQuery struct {
 // RetrievalHit is the service-facing retrieval result.
 type RetrievalHit struct {
 	Kind            string
-	CanonicalNoteID string
+	CanonicalRecordID string
 	SourceID        string
 	Summary         string
 	Score           float64

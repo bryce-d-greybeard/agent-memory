@@ -19,7 +19,7 @@ func TestProviderPluginExecutionRejectsUnregisteredResolvedTarget(t *testing.T) 
 	router := testkit.ProviderRouter()
 	registry := provider.NewRegistry(nil)
 
-	_, err := service.WriteCanonicalNoteToProvider(router, registry, "local-memory", testkit.CanonicalWriteRequest())
+	_, err := service.WriteCanonicalRecordToProvider(router, registry, "local-memory", testkit.CanonicalWriteRequest())
 	if !errors.Is(err, provider.ErrProviderNotRegistered) {
 		t.Fatalf("expected provider not registered error, got %v", err)
 	}
@@ -31,18 +31,18 @@ func TestProviderPluginExecutionRejectsDishonestAcceptedResponse(t *testing.T) {
 		"plugin://local-memory": badWriter{},
 	})
 
-	_, err := service.WriteCanonicalNoteToProvider(router, registry, "local-memory", testkit.CanonicalWriteRequest())
+	_, err := service.WriteCanonicalRecordToProvider(router, registry, "local-memory", testkit.CanonicalWriteRequest())
 	if !errors.Is(err, provider.ErrMissingProviderRecordID) {
 		t.Fatalf("expected missing record id error, got %v", err)
 	}
 }
 
-func TestProviderPluginExecutionRoutesAndWritesCanonicalNote(t *testing.T) {
+func TestProviderPluginExecutionRoutesAndWritesCanonicalRecord(t *testing.T) {
 	recorder := &provider.Recorder{}
 	router := testkit.ProviderRouter()
 	registry := testkit.ProviderRegistry(recorder)
 
-	response, err := service.WriteCanonicalNoteToProvider(router, registry, "local-memory", testkit.CanonicalWriteRequest())
+	response, err := service.WriteCanonicalRecordToProvider(router, registry, "local-memory", testkit.CanonicalWriteRequest())
 	if err != nil {
 		t.Fatalf("expected provider write success, got %v", err)
 	}

@@ -14,7 +14,7 @@ func BuildRetrievalResponse(results []retrieval.Result) (api.RetrievalResponse, 
 		}
 		response.Hits = append(response.Hits, api.RetrievalHit{
 			Kind:            string(result.Kind),
-			CanonicalNoteID: result.CanonicalRecordID,
+			CanonicalRecordID: result.CanonicalRecordID,
 			SourceID:        result.SourceID,
 			Summary:         result.Summary,
 			Score:           result.Score,

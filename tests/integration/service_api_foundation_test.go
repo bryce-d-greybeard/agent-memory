@@ -11,7 +11,7 @@ import (
 )
 
 func TestServiceAPIFoundationRejectsCanonicalWriteWithoutProvenance(t *testing.T) {
-	req := api.WriteCanonicalNoteRequest{
+	req := api.WriteCanonicalRecordRequest{
 		SourceID:   "s1",
 		SourceType: "chat",
 		Content:    "fact",
@@ -24,7 +24,7 @@ func TestServiceAPIFoundationRejectsCanonicalWriteWithoutProvenance(t *testing.T
 }
 
 func TestServiceAPIFoundationAcceptsValidCanonicalWrite(t *testing.T) {
-	req := api.WriteCanonicalNoteRequest{
+	req := api.WriteCanonicalRecordRequest{
 		SourceID:   "s1",
 		SourceType: "chat",
 		Content:    "fact",

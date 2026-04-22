@@ -6,8 +6,8 @@ import (
 )
 
 // CanonicalWriteRequest returns a minimal valid canonical write request for service tests.
-func CanonicalWriteRequest() api.WriteCanonicalNoteRequest {
-	return api.WriteCanonicalNoteRequest{
+func CanonicalWriteRequest() api.WriteCanonicalRecordRequest {
+	return api.WriteCanonicalRecordRequest{
 		SourceID:   "s1",
 		SourceType: "chat",
 		Content:    "fact",

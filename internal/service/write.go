@@ -6,7 +6,7 @@ import (
 )
 
 // ValidateCanonicalWriteRequest converts and validates a service-layer canonical write request.
-func ValidateCanonicalWriteRequest(req api.WriteCanonicalNoteRequest) error {
+func ValidateCanonicalWriteRequest(req api.WriteCanonicalRecordRequest) error {
 	record := canonical.Record{
 		Kind:       canonical.RecordMemoryContext,
 		SourceID:   canonical.SourceID(req.SourceID),

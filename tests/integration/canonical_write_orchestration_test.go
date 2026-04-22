@@ -15,7 +15,7 @@ func TestCanonicalWriteOrchestrationRejectsInvalidRequestBeforeProvider(t *testi
 	invalid := testkit.CanonicalWriteRequest()
 	invalid.Provenance = nil
 
-	_, err := service.WriteCanonicalNote(recorder, invalid)
+	_, err := service.WriteCanonicalRecord(recorder, invalid)
 	if !errors.Is(err, canonical.ErrMissingProvenance) {
 		t.Fatalf("expected missing provenance error, got %v", err)
 	}
@@ -27,7 +27,7 @@ func TestCanonicalWriteOrchestrationRejectsInvalidRequestBeforeProvider(t *testi
 func TestCanonicalWriteOrchestrationSendsCanonicalProviderWrite(t *testing.T) {
 	recorder := &provider.Recorder{}
 
-	response, err := service.WriteCanonicalNote(recorder, testkit.CanonicalWriteRequest())
+	response, err := service.WriteCanonicalRecord(recorder, testkit.CanonicalWriteRequest())
 	if err != nil {
 		t.Fatalf("expected successful canonical write, got %v", err)
 	}

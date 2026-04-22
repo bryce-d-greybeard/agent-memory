@@ -31,7 +31,7 @@ func TestCanonicalWriteFailsWithoutProvenance(t *testing.T) {
 }
 
 func TestCanonicalWriteFailsWithoutTraceableProvenance(t *testing.T) {
-	err := service.ValidateCanonicalWriteRequest(api.WriteCanonicalNoteRequest{
+	err := service.ValidateCanonicalWriteRequest(api.WriteCanonicalRecordRequest{
 		SourceID:   "s1",
 		SourceType: "chat",
 		Content:    "fact",

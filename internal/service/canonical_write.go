@@ -10,10 +10,10 @@ type CanonicalWriter interface {
 	Write(req provider.WriteRequest) (provider.WriteResponse, error)
 }
 
-// WriteCanonicalNote validates and forwards a canonical note write through the provider boundary.
-func WriteCanonicalNote(writer CanonicalWriter, req api.WriteCanonicalNoteRequest) (api.WriteCanonicalNoteResponse, error) {
+// WriteCanonicalRecord validates and forwards a canonical record write through the provider boundary.
+func WriteCanonicalRecord(writer CanonicalWriter, req api.WriteCanonicalRecordRequest) (api.WriteCanonicalRecordResponse, error) {
 	if err := ValidateCanonicalWriteRequest(req); err != nil {
-		return api.WriteCanonicalNoteResponse{}, err
+		return api.WriteCanonicalRecordResponse{}, err
 	}
 
 	resp, err := writer.Write(provider.WriteRequest{
@@ -24,13 +24,13 @@ func WriteCanonicalNote(writer CanonicalWriter, req api.WriteCanonicalNoteReques
 		SourceType: req.SourceType,
 	})
 	if err != nil {
-		return api.WriteCanonicalNoteResponse{}, err
+		return api.WriteCanonicalRecordResponse{}, err
 	}
 	if err := provider.ValidateWriteResponse(resp); err != nil {
-		return api.WriteCanonicalNoteResponse{}, err
+		return api.WriteCanonicalRecordResponse{}, err
 	}
 
-	return api.WriteCanonicalNoteResponse{
+	return api.WriteCanonicalRecordResponse{
 		Accepted: resp.Accepted,
 		Reason:   resp.Reason,
 	}, nil

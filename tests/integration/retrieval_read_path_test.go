@@ -34,7 +34,7 @@ func TestRetrievalReadPathPreservesValidatedResultMetadata(t *testing.T) {
 		t.Fatalf("expected one retrieval hit, got %d", len(response.Hits))
 	}
 	hit := response.Hits[0]
-	if hit.Kind != "summary-hit" || hit.CanonicalNoteID != "r1" || hit.Summary != "derived summary" {
+	if hit.Kind != "summary-hit" || hit.CanonicalRecordID != "r1" || hit.Summary != "derived summary" {
 		t.Fatalf("unexpected retrieval hit %#v", hit)
 	}
 }
