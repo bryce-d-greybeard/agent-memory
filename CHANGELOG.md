@@ -27,3 +27,7 @@
 ## 2026-04-22 18:07 CDT
 - Summary: Probed pgvector against the live embedded Postgres runtime and confirmed the shipped bundle does not include the vector extension, so retrieval architecture can target pgvector but the current embedded runtime cannot honestly claim extension availability.
 - Commit: `2e3f49c` `test: document pgvector absence in embedded postgres`
+
+## 2026-04-22 18:09 CDT
+- Summary: Added explicit store capability gating for optional runtime features like pgvector, so code can ask the configuration what the embedded bundle actually supports instead of relying on undocumented assumptions.
+- Commit: `PENDING`
