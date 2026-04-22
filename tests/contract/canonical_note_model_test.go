@@ -8,68 +8,74 @@ import (
 	"agent-memory/internal/testkit"
 )
 
-func TestCanonicalNoteModelRequiresProvenance(t *testing.T) {
-	note := canonical.Note{
-		Kind:     canonical.NoteFact,
-		ID:       "n1",
+func TestCanonicalRecordModelRequiresProvenance(t *testing.T) {
+	record := canonical.Record{
+		Kind:     canonical.RecordMemoryContext,
+		ID:       "r1",
 		SourceID: "s1",
 		Content:  "fact",
 	}
 
-	err := note.Validate()
+	err := record.Validate()
 	if !errors.Is(err, canonical.ErrMissingProvenance) {
 		t.Fatalf("expected missing provenance error, got %v", err)
 	}
 }
 
-func TestCanonicalNoteModelRequiresStructuredProvenance(t *testing.T) {
-	note := canonical.Note{
-		Kind:     canonical.NoteFact,
-		ID:       "n1",
+func TestCanonicalRecordModelRequiresStructuredProvenance(t *testing.T) {
+	record := canonical.Record{
+		Kind:     canonical.RecordAction,
+		ID:       "r1",
 		SourceID: "s1",
-		Content:  "fact",
+		Content:  "did something",
 		Provenance: canonical.Provenance{
 			Origin: "chat",
 		},
 	}
 
-	err := note.Validate()
+	err := record.Validate()
 	if !errors.Is(err, canonical.ErrInvalidProvenance) {
 		t.Fatalf("expected invalid provenance error, got %v", err)
 	}
 }
 
-func TestCanonicalNoteModelRejectsConflictingLineage(t *testing.T) {
-	note := canonical.Note{
-		Kind:        canonical.NoteDecision,
-		ID:          "n2",
+func TestCanonicalRecordModelRejectsConflictingLineage(t *testing.T) {
+	record := canonical.Record{
+		Kind:        canonical.RecordPostmortem,
+		ID:          "r2",
 		SourceID:    "s1",
-		Content:     "replacement fact",
+		Content:     "this action failed because X",
 		Provenance:  testkit.CanonicalProvenance(),
-		Supersedes:  []canonical.NoteID{"n1"},
-		Contradicts: []canonical.NoteID{"n1"},
+		Supersedes:  []canonical.RecordID{"r1"},
+		Contradicts: []canonical.RecordID{"r1"},
 	}
 
-	err := note.Validate()
+	err := record.Validate()
 	if !errors.Is(err, canonical.ErrConflictingLineage) {
 		t.Fatalf("expected conflicting lineage error, got %v", err)
 	}
 }
 
-func TestCanonicalNoteModelRepresentsSupersessionExplicitly(t *testing.T) {
-	note := canonical.Note{
-		Kind:       canonical.NoteDecision,
-		ID:         "n2",
+func TestCanonicalRecordModelSupportsTypedLosslessRecords(t *testing.T) {
+	record := canonical.Record{
+		Kind:       canonical.RecordAfterAction,
+		ID:         "r2",
 		SourceID:   "s1",
-		Content:    "replacement fact",
+		Content:    "after action report",
 		Provenance: testkit.CanonicalProvenance(),
-		Supersedes: []canonical.NoteID{"n1"},
+		Metadata: map[string]string{
+			"operation": "memory-sync",
+			"outcome":   "success",
+		},
 	}
 
-	if err := note.Validate(); err != nil {
-		t.Fatalf("expected valid note, got %v", err)
+	if err := record.Validate(); err != nil {
+		t.Fatalf("expected valid record, got %v", err)
 	}
-	if len(note.Supersedes) != 1 || note.Supersedes[0] != "n1" {
-		t.Fatalf("expected explicit supersession, got %#v", note.Supersedes)
+	if record.Kind != canonical.RecordAfterAction {
+		t.Fatalf("expected after-action kind, got %q", record.Kind)
+	}
+	if record.Metadata["operation"] != "memory-sync" {
+		t.Fatalf("expected metadata preservation, got %#v", record.Metadata)
 	}
 }

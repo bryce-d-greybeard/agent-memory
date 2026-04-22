@@ -2,28 +2,33 @@ package canonical
 
 import "errors"
 
-// NoteID is the stable identifier for one canonical note.
-type NoteID string
+// RecordID is the stable identifier for one canonical record.
+type RecordID string
 
-// SourceID identifies the upstream source that produced or justified a note.
+// SourceID identifies the upstream source that produced or justified a record.
 type SourceID string
 
-// NoteKind distinguishes fact-like truth units from other canonical records.
-type NoteKind string
+// RecordKind distinguishes canonical record families.
+type RecordKind string
 
 const (
-	NoteFact        NoteKind = "fact"
-	NoteObservation NoteKind = "observation"
-	NoteDecision    NoteKind = "decision"
+	RecordMemoryContext RecordKind = "memory-context"
+	RecordAction        RecordKind = "action"
+	RecordAfterAction   RecordKind = "after-action"
+	RecordPostmortem    RecordKind = "postmortem"
+	RecordCorpus        RecordKind = "corpus"
+	RecordDecision      RecordKind = "decision"
+	RecordObservation   RecordKind = "observation"
+	RecordArtifact      RecordKind = "artifact"
 )
 
 var (
-	ErrMissingProvenance   = errors.New("canonical note requires provenance")
-	ErrMissingSourceID     = errors.New("canonical note requires source id")
-	ErrMissingContent      = errors.New("canonical note requires content")
-	ErrMissingNoteKind     = errors.New("canonical note requires kind")
-	ErrInvalidProvenance   = errors.New("canonical note requires trace and origin provenance")
-	ErrConflictingLineage  = errors.New("canonical note cannot both supersede and contradict the same note")
+	ErrMissingProvenance  = errors.New("canonical record requires provenance")
+	ErrMissingSourceID    = errors.New("canonical record requires source id")
+	ErrMissingContent     = errors.New("canonical record requires content")
+	ErrMissingRecordKind  = errors.New("canonical record requires kind")
+	ErrInvalidProvenance  = errors.New("canonical record requires trace and origin provenance")
+	ErrConflictingLineage = errors.New("canonical record cannot both supersede and contradict the same record")
 )
 
 // Provenance captures minimum source-trace information required to justify canonical truth.
@@ -32,43 +37,44 @@ type Provenance struct {
 	Trace  string
 }
 
-// Note represents the canonical truth unit for the rewritten memory service.
-type Note struct {
-	ID          NoteID
-	Kind        NoteKind
+// Record represents one lossless canonical memory record.
+type Record struct {
+	ID          RecordID
+	Kind        RecordKind
 	SourceID    SourceID
 	SourceType  string
 	Content     string
 	Provenance  Provenance
 	CreatedAt   string
 	UpdatedAt   string
-	Supersedes  []NoteID
-	Contradicts []NoteID
+	Supersedes  []RecordID
+	Contradicts []RecordID
+	Metadata    map[string]string
 }
 
-// Validate enforces minimum truth-layer requirements.
-func (n Note) Validate() error {
-	if n.Kind == "" {
-		return ErrMissingNoteKind
+// Validate enforces minimum canonical record requirements.
+func (r Record) Validate() error {
+	if r.Kind == "" {
+		return ErrMissingRecordKind
 	}
-	if n.Content == "" {
+	if r.Content == "" {
 		return ErrMissingContent
 	}
-	if n.SourceID == "" {
+	if r.SourceID == "" {
 		return ErrMissingSourceID
 	}
-	if n.Provenance == (Provenance{}) {
+	if r.Provenance == (Provenance{}) {
 		return ErrMissingProvenance
 	}
-	if n.Provenance.Origin == "" || n.Provenance.Trace == "" {
+	if r.Provenance.Origin == "" || r.Provenance.Trace == "" {
 		return ErrInvalidProvenance
 	}
 
-	contradictions := make(map[NoteID]struct{}, len(n.Contradicts))
-	for _, id := range n.Contradicts {
+	contradictions := make(map[RecordID]struct{}, len(r.Contradicts))
+	for _, id := range r.Contradicts {
 		contradictions[id] = struct{}{}
 	}
-	for _, id := range n.Supersedes {
+	for _, id := range r.Supersedes {
 		if _, exists := contradictions[id]; exists {
 			return ErrConflictingLineage
 		}

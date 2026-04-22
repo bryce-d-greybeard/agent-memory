@@ -11,19 +11,19 @@ import (
 )
 
 func TestCanonicalWriteFailsWithoutProvenance(t *testing.T) {
-	note := canonical.Note{
-		Kind:     canonical.NoteFact,
-		ID:       "n1",
+	record := canonical.Record{
+		Kind:     canonical.RecordMemoryContext,
+		ID:       "r1",
 		SourceID: "s1",
 		Content:  "fact",
 	}
-	if !errors.Is(note.Validate(), canonical.ErrMissingProvenance) {
+	if !errors.Is(record.Validate(), canonical.ErrMissingProvenance) {
 		t.Fatalf("expected canonical provenance failure")
 	}
 
 	err := provider.ValidateWriteRequest(provider.WriteRequest{
 		Kind:    provider.ArtifactCanonical,
-		Content: note.Content,
+		Content: record.Content,
 	})
 	if !errors.Is(err, provider.ErrCanonicalNeedsProvenance) {
 		t.Fatalf("expected provider provenance failure, got %v", err)

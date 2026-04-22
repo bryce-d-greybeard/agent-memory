@@ -7,8 +7,8 @@ import (
 
 // ValidateCanonicalWriteRequest converts and validates a service-layer canonical write request.
 func ValidateCanonicalWriteRequest(req api.WriteCanonicalNoteRequest) error {
-	note := canonical.Note{
-		Kind:       canonical.NoteFact,
+	record := canonical.Record{
+		Kind:       canonical.RecordMemoryContext,
 		SourceID:   canonical.SourceID(req.SourceID),
 		SourceType: req.SourceType,
 		Content:    req.Content,
@@ -17,5 +17,5 @@ func ValidateCanonicalWriteRequest(req api.WriteCanonicalNoteRequest) error {
 			Trace:  req.Provenance["trace"],
 		},
 	}
-	return note.Validate()
+	return record.Validate()
 }
