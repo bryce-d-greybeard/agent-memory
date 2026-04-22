@@ -1,0 +1,21 @@
+# Changelog
+
+## 2026-04-22 14:22 CDT
+- Summary: Added the first repository foundation slice so canonical records, derived segments, and retrieval groups have a real persistence boundary instead of only floating contracts.
+- Commit: `2bc09d4` `feature: add repository foundation`
+
+## 2026-04-22 14:36 CDT
+- Summary: Added the first repository operations for record and segment insert/load behavior, still backed in-memory, to prove the boundary with real round-trip semantics before wiring the store.
+- Commit: `08209c6` `feature: add first repository operations`
+
+## 2026-04-22 14:39 CDT
+- Summary: Replaced the fake in-memory repository shape with a SQL-facing executor boundary so the repository emits actual SQL-shaped commands for canonical records and derived segments.
+- Commit: `b43d134` `feature: add sql-facing repository executor`
+
+## 2026-04-22 14:42 CDT
+- Summary: Added a real embedded Postgres executor, row collection support, module dependencies, and a live integration path so the repository can round-trip against an actual embedded database instead of a pure harness.
+- Commit: `4cd297e` `feature: add embedded postgres executor`
+
+## 2026-04-22 14:42 CDT
+- Summary: Tightened the embedded Postgres integration test to skip honestly when the suite runs as root, because initdb refuses root execution and pretending otherwise would be garbage.
+- Commit: `1e65183` `test: skip embedded postgres integration when running as root`

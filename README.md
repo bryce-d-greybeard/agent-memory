@@ -58,6 +58,7 @@ See:
 - `rewrite/FEATURES.md`
 - `rewrite/specs/`
 - `rewrite/adrs/`
+- `CHANGELOG.md`
 
 ## Immediate Rewrite Priorities
 
