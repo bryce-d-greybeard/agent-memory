@@ -19,3 +19,7 @@
 ## 2026-04-22 14:42 CDT
 - Summary: Tightened the embedded Postgres integration test to skip honestly when the suite runs as root, because initdb refuses root execution and pretending otherwise would be garbage.
 - Commit: `1e65183` `test: skip embedded postgres integration when running as root`
+
+## 2026-04-22 18:03 CDT
+- Summary: Replaced inline integration-test schema setup with checked-in migration application and extended the live embedded Postgres round-trip to derived segments, so the test now exercises the real migration path instead of ad hoc SQL.
+- Commit: `PENDING`
