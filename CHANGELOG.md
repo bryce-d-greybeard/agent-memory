@@ -46,4 +46,4 @@
 
 ## 2026-04-22 18:32 CDT
 - Summary: Added a code-level vector index row contract with validation for embedding identity, source backreferences, model/version metadata, content hash, and vector dimension so the retrieval index cannot quietly degrade into unversioned blob storage.
-- Commit: `PENDING`
+- Commit: `e34a0ca` `feature: add vector index schema contract`
