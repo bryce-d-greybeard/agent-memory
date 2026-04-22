@@ -2,6 +2,7 @@ package contract
 
 import (
 	"errors"
+	"math"
 	"testing"
 
 	"agent-memory/internal/retrieval"
@@ -24,7 +25,7 @@ func TestRetrievalFrontierScoringComputesExplicitHeuristicSum(t *testing.T) {
 	}
 
 	total := retrieval.ComputeTotalScore(entry)
-	if total != 0.9 {
-		t.Fatalf("expected heuristic sum 0.9, got %v", total)
+	if math.Abs(total-0.9) > 1e-9 {
+		t.Fatalf("expected heuristic sum near 0.9, got %v", total)
 	}
 }
