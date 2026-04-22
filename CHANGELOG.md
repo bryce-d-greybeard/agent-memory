@@ -42,4 +42,4 @@
 
 ## 2026-04-22 18:29 CDT
 - Summary: Added a deterministic derived text renderer for embedding inputs so segment indexing now has an explicit code path for rendering kind/source/segment-scope headers plus segment content instead of relying on informal prompt prose.
-- Commit: `PENDING`
+- Commit: `2fc6f3d` `feature: add derived text renderer`
