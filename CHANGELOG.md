@@ -23,3 +23,7 @@
 ## 2026-04-22 18:03 CDT
 - Summary: Replaced inline integration-test schema setup with checked-in migration application and extended the live embedded Postgres round-trip to derived segments, so the test now exercises the real migration path instead of ad hoc SQL.
 - Commit: `d5bb1ab` `feature: apply checked-in migrations in embedded postgres tests`
+
+## 2026-04-22 18:07 CDT
+- Summary: Probed pgvector against the live embedded Postgres runtime and confirmed the shipped bundle does not include the vector extension, so retrieval architecture can target pgvector but the current embedded runtime cannot honestly claim extension availability.
+- Commit: `PENDING`
