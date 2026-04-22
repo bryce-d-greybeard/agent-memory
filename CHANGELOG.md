@@ -38,4 +38,4 @@
 
 ## 2026-04-22 18:25 CDT
 - Summary: Added an explicit vector-index contract that keeps embeddings tied to deterministic derived segments, records model/version/hash metadata, and preserves canonical Postgres as the truth boundary while vector search remains only a candidate-generation aid.
-- Commit: `PENDING`
+- Commit: `e72289c` `docs: add vector index contract`
