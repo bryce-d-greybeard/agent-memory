@@ -10,7 +10,8 @@ import (
 
 func TestRetrievalReadPathRejectsUnbackedResult(t *testing.T) {
 	_, err := service.BuildRetrievalResponse([]retrieval.Result{{
-		Kind: retrieval.CanonicalHit,
+		Kind:  retrieval.CanonicalHit,
+		Stage: retrieval.StageFineRank,
 	}})
 
 	if !errors.Is(err, retrieval.ErrMissingBackreference) {
@@ -20,10 +21,11 @@ func TestRetrievalReadPathRejectsUnbackedResult(t *testing.T) {
 
 func TestRetrievalReadPathPreservesValidatedResultMetadata(t *testing.T) {
 	response, err := service.BuildRetrievalResponse([]retrieval.Result{{
-		Kind:            retrieval.SummaryHit,
-		CanonicalNoteID: "n1",
-		Summary:         "derived summary",
-		Score:           0.91,
+		Kind:              retrieval.SummaryHit,
+		CanonicalRecordID: "r1",
+		Summary:           "derived summary",
+		Score:             0.91,
+		Stage:             retrieval.StageFineRank,
 	}})
 	if err != nil {
 		t.Fatalf("expected valid retrieval response, got %v", err)
@@ -32,7 +34,19 @@ func TestRetrievalReadPathPreservesValidatedResultMetadata(t *testing.T) {
 		t.Fatalf("expected one retrieval hit, got %d", len(response.Hits))
 	}
 	hit := response.Hits[0]
-	if hit.Kind != "summary-hit" || hit.CanonicalNoteID != "n1" || hit.Summary != "derived summary" {
+	if hit.Kind != "summary-hit" || hit.CanonicalNoteID != "r1" || hit.Summary != "derived summary" {
 		t.Fatalf("unexpected retrieval hit %#v", hit)
+	}
+}
+
+func TestRetrievalReadPathValidatesGroupingCandidates(t *testing.T) {
+	err := service.ValidateGroupCandidates([]retrieval.GroupCandidate{{
+		GroupID: "group-1",
+		Label:   "project alpha",
+		Stage:   retrieval.StageCoarseRecall,
+		Score:   0.8,
+	}})
+	if err != nil {
+		t.Fatalf("expected valid grouping candidate, got %v", err)
 	}
 }

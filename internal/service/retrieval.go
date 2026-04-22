@@ -14,11 +14,21 @@ func BuildRetrievalResponse(results []retrieval.Result) (api.RetrievalResponse, 
 		}
 		response.Hits = append(response.Hits, api.RetrievalHit{
 			Kind:            string(result.Kind),
-			CanonicalNoteID: result.CanonicalNoteID,
+			CanonicalNoteID: result.CanonicalRecordID,
 			SourceID:        result.SourceID,
 			Summary:         result.Summary,
 			Score:           result.Score,
 		})
 	}
 	return response, nil
+}
+
+// ValidateGroupCandidates validates coarse-to-fine retrieval grouping candidates.
+func ValidateGroupCandidates(candidates []retrieval.GroupCandidate) error {
+	for _, candidate := range candidates {
+		if err := candidate.ValidateCandidate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
