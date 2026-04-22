@@ -112,6 +112,20 @@ Track at least:
 
 When any of these change, reindexing policy must be explicit.
 
+## Indexing Pipeline
+
+Code-level pipeline entry point:
+- `internal/retrieval/indexing.go` via `BuildVectorIndexRow(...)`
+
+Pipeline steps:
+1. render derived text deterministically
+2. hash the rendered text
+3. attach embedding model/provider/version metadata
+4. derive a stable embedding id
+5. emit a validated `VectorIndexRow`
+
+This is the contract boundary between derived segment rendering and vector persistence.
+
 ## Reindexing and Staleness
 
 The vector index must detect stale embeddings.
