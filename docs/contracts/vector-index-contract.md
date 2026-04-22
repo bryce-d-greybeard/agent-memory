@@ -68,6 +68,9 @@ Minimum fields:
 - `derived_text`
 - `indexed_at`
 
+Code-level contract:
+- `internal/retrieval/vector_index.go` via `VectorIndexRow.Validate()`
+
 If pgvector is available, store:
 - `embedding vector`
 

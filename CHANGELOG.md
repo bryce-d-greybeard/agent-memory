@@ -43,3 +43,7 @@
 ## 2026-04-22 18:29 CDT
 - Summary: Added a deterministic derived text renderer for embedding inputs so segment indexing now has an explicit code path for rendering kind/source/segment-scope headers plus segment content instead of relying on informal prompt prose.
 - Commit: `2fc6f3d` `feature: add derived text renderer`
+
+## 2026-04-22 18:32 CDT
+- Summary: Added a code-level vector index row contract with validation for embedding identity, source backreferences, model/version metadata, content hash, and vector dimension so the retrieval index cannot quietly degrade into unversioned blob storage.
+- Commit: `PENDING`
