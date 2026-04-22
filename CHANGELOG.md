@@ -35,3 +35,7 @@
 ## 2026-04-22 18:15 CDT
 - Summary: Added automatic runtime capability detection to the embedded Postgres executor so optional features like pgvector are discovered from the live database instead of being left as manual folklore.
 - Commit: `4217ec0` `feature: detect store capabilities from runtime`
+
+## 2026-04-22 18:25 CDT
+- Summary: Added an explicit vector-index contract that keeps embeddings tied to deterministic derived segments, records model/version/hash metadata, and preserves canonical Postgres as the truth boundary while vector search remains only a candidate-generation aid.
+- Commit: `PENDING`

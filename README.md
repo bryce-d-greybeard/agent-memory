@@ -59,6 +59,7 @@ See:
 - `rewrite/specs/`
 - `rewrite/adrs/`
 - `CHANGELOG.md`
+- `docs/contracts/vector-index-contract.md`
 
 ## Immediate Rewrite Priorities
 
