@@ -3,6 +3,8 @@ package contract
 import (
 	"errors"
 	"os"
+	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -24,7 +26,10 @@ func TestSQLSchemaFoundationAcceptsInitialMigrationSet(t *testing.T) {
 }
 
 func TestSQLSchemaFoundationDefinesCanonicalAndDerivedTables(t *testing.T) {
-	data, err := os.ReadFile("internal/store/migrations/0001_initial_schema.sql")
+	_, file, _, _ := runtime.Caller(0)
+	repoRoot := filepath.Clean(filepath.Join(filepath.Dir(file), "..", ".."))
+	path := filepath.Join(repoRoot, "internal", "store", "migrations", "0001_initial_schema.sql")
+	data, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatalf("expected migration file, got %v", err)
 	}
