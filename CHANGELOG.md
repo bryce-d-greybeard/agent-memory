@@ -31,3 +31,7 @@
 ## 2026-04-22 18:09 CDT
 - Summary: Added explicit store capability gating for optional runtime features like pgvector, so code can ask the configuration what the embedded bundle actually supports instead of relying on undocumented assumptions.
 - Commit: `6676ca4` `feature: add store capability gating`
+
+## 2026-04-22 18:15 CDT
+- Summary: Added automatic runtime capability detection to the embedded Postgres executor so optional features like pgvector are discovered from the live database instead of being left as manual folklore.
+- Commit: `PENDING`

@@ -11,8 +11,9 @@ import (
 
 // PostgresExecutor binds the repository executor boundary to an embedded Postgres instance.
 type PostgresExecutor struct {
-	postgres *embedpostgres.EmbeddedPostgres
-	pool     *pgxpool.Pool
+	postgres     *embedpostgres.EmbeddedPostgres
+	pool         *pgxpool.Pool
+	capabilities map[Capability]bool
 }
 
 func NewPostgresExecutor(ctx context.Context, cfg Config) (*PostgresExecutor, error) {
@@ -47,7 +48,17 @@ func NewPostgresExecutor(ctx context.Context, cfg Config) (*PostgresExecutor, er
 		return nil, err
 	}
 
-	return &PostgresExecutor{postgres: ep, pool: pool}, nil
+	exec := &PostgresExecutor{
+		postgres:     ep,
+		pool:         pool,
+		capabilities: map[Capability]bool{},
+	}
+	for capability, enabled := range cfg.Capabilities {
+		exec.capabilities[capability] = enabled
+	}
+	_ = exec.detectCapabilities()
+
+	return exec, nil
 }
 
 func (p *PostgresExecutor) Close(ctx context.Context) error {
@@ -88,6 +99,23 @@ func (p *PostgresExecutor) QueryMany(cmd ExecCommand) ([]map[string]any, error) 
 	}
 	defer rows.Close()
 	return collectRows(rows)
+}
+
+func (p *PostgresExecutor) HasCapability(cap Capability) bool {
+	return p.capabilities[cap]
+}
+
+func (p *PostgresExecutor) detectCapabilities() error {
+	_, err := p.pool.Exec(context.Background(), "CREATE EXTENSION IF NOT EXISTS vector")
+	if err != nil {
+		if strings.Contains(err.Error(), "extension \"vector\" is not available") {
+			p.capabilities[CapabilityPgvector] = false
+			return nil
+		}
+		return err
+	}
+	p.capabilities[CapabilityPgvector] = true
+	return nil
 }
 
 func rewritePlaceholders(sql string) string {
