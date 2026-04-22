@@ -36,6 +36,9 @@ Recommended format:
 2. optional record or retrieval metadata hints
 3. segment text body
 
+Initial renderer implementation target:
+- `internal/retrieval/render.go` via `RenderDerivedText(...)`
+
 Example:
 - `kind:decision`
 - `source_type:chat`
