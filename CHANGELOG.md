@@ -79,3 +79,7 @@
 ## 2026-04-22 19:51 CDT
 - Summary: Extended live embedded-Postgres group persistence to include group bridges and verified a full round-trip for groups, memberships, and bridges, so frontier-expansion structure now has real storage behavior instead of stopping at isolated groups.
 - Commit: `8ed1131` `feature: add group bridge round-trip`
+
+## 2026-04-22 20:09 CDT
+- Summary: Added a first frontier persistence slice that builds frontier entries from stored groups and bridges under embedded Postgres, so coarse-to-fine expansion now has a real store-backed execution path instead of living purely as a scoring contract.
+- Commit: `PENDING`
