@@ -71,3 +71,7 @@
 ## 2026-04-22 19:39 CDT
 - Summary: Added an artifact segmentation contract so long OCR, transcript, and caption payloads are deterministically chunked into retrieval segments with explicit overlap and stable offsets instead of being treated as one useless blob.
 - Commit: `7fbbaa4` `feature: add artifact segmentation contract`
+
+## 2026-04-22 19:46 CDT
+- Summary: Added live embedded-Postgres group persistence operations and an integration round-trip for retrieval groups plus memberships, so grouped retrieval now has more than just schema and contract theater behind it.
+- Commit: `PENDING`
