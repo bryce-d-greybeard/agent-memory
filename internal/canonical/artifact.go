@@ -3,11 +3,11 @@ package canonical
 import "errors"
 
 var (
-	ErrMissingArtifactID        = errors.New("artifact requires id")
-	ErrMissingArtifactRecordID  = errors.New("artifact requires record id")
-	ErrMissingArtifactMediaType = errors.New("artifact requires media type")
+	ErrMissingArtifactID         = errors.New("artifact requires id")
+	ErrMissingArtifactRecordID   = errors.New("artifact requires record id")
+	ErrMissingArtifactMediaType  = errors.New("artifact requires media type")
 	ErrMissingArtifactStorageRef = errors.New("artifact requires storage ref")
-	ErrMissingArtifactHash      = errors.New("artifact requires content hash")
+	ErrMissingArtifactHash       = errors.New("artifact requires content hash")
 )
 
 // Artifact captures canonical metadata for a media/blob attachment associated with a record.

@@ -63,3 +63,7 @@
 ## 2026-04-22 19:23 CDT
 - Summary: Added an artifact-to-retrieval indexing pipeline that validates canonical artifact and derived view alignment, renders deterministic media-derived text, hashes it, and emits validated vector index rows so media ingestion now closes the loop into retrieval.
 - Commit: `f5caac3` `feature: add artifact indexing pipeline`
+
+## 2026-04-22 19:35 CDT
+- Summary: Reviewed and cleaned up the artifact slice by tightening backreference checks, requiring canonical record validation in the artifact indexing path, and splitting deterministic artifact-view text rendering into an explicit helper so media indexing is less sloppy and easier to reason about.
+- Commit: `PENDING`

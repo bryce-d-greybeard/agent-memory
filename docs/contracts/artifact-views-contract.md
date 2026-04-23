@@ -48,9 +48,10 @@ Pipeline steps:
 1. validate canonical artifact
 2. validate derived artifact view
 3. confirm canonical record backreference alignment
-4. render deterministic artifact-derived text
-5. hash the derived text
-6. emit a validated `VectorIndexRow`
+4. confirm artifact-view backreference alignment
+5. render deterministic artifact-derived text
+6. hash the derived text
+7. emit a validated `VectorIndexRow`
 
 This is the media-side bridge into the retrieval and vector-indexing pipeline.
 
@@ -72,3 +73,8 @@ Examples:
 
 Do not collapse canonical artifact metadata and derived interpretation into one object.
 That would destroy the truth boundary.
+
+## Cleanup Notes
+
+Code-level artifact-derived text rendering now lives in:
+- `internal/retrieval/artifact_indexing.go` via `RenderArtifactViewText(...)`

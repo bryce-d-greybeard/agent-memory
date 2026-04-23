@@ -25,11 +25,11 @@ const (
 
 // ArtifactView is a derived retrieval-facing interpretation of a canonical artifact.
 type ArtifactView struct {
-	ID         string
-	ArtifactID string
-	RecordID   canonical.RecordID
-	Kind       ArtifactViewKind
-	Content    string
+	ID          string
+	ArtifactID  string
+	RecordID    canonical.RecordID
+	Kind        ArtifactViewKind
+	Content     string
 	SourceModel string
 }
 
