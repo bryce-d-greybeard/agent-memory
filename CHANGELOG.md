@@ -67,3 +67,7 @@
 ## 2026-04-22 19:35 CDT
 - Summary: Reviewed and cleaned up the artifact slice by tightening backreference checks, requiring canonical record validation in the artifact indexing path, and splitting deterministic artifact-view text rendering into an explicit helper so media indexing is less sloppy and easier to reason about.
 - Commit: `ba8f74e` `fix: tighten artifact indexing cleanup`
+
+## 2026-04-22 19:39 CDT
+- Summary: Added an artifact segmentation contract so long OCR, transcript, and caption payloads are deterministically chunked into retrieval segments with explicit overlap and stable offsets instead of being treated as one useless blob.
+- Commit: `PENDING`

@@ -62,6 +62,7 @@ See:
 - `docs/contracts/vector-index-contract.md`
 - `docs/contracts/artifact-contract.md`
 - `docs/contracts/artifact-views-contract.md`
+- `docs/contracts/artifact-segmentation-contract.md`
 
 ## Immediate Rewrite Priorities
 
