@@ -39,6 +39,21 @@ The canonical artifact remains authoritative for:
 Artifact views are authoritative only for their own derived content payload.
 They must not be treated as the artifact itself.
 
+## Artifact-to-Retrieval Pipeline
+
+Code-level pipeline entry point:
+- `internal/retrieval/artifact_indexing.go` via `BuildVectorIndexRowFromArtifactView(...)`
+
+Pipeline steps:
+1. validate canonical artifact
+2. validate derived artifact view
+3. confirm canonical record backreference alignment
+4. render deterministic artifact-derived text
+5. hash the derived text
+6. emit a validated `VectorIndexRow`
+
+This is the media-side bridge into the retrieval and vector-indexing pipeline.
+
 ## Retrieval Use
 
 Artifact views may feed:

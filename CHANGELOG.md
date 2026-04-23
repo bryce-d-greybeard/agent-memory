@@ -59,3 +59,7 @@
 ## 2026-04-22 19:21 CDT
 - Summary: Added a derived artifact views contract for OCR, captions, transcripts, and vision-tag outputs so media interpretation stays explicitly derived, backreferenced to canonical artifacts, and usable by retrieval without erasing the artifact truth boundary.
 - Commit: `f7e5357` `feature: add artifact view contract`
+
+## 2026-04-22 19:23 CDT
+- Summary: Added an artifact-to-retrieval indexing pipeline that validates canonical artifact and derived view alignment, renders deterministic media-derived text, hashes it, and emits validated vector index rows so media ingestion now closes the loop into retrieval.
+- Commit: `PENDING`
