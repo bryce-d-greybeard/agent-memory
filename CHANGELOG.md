@@ -70,4 +70,4 @@
 
 ## 2026-04-22 19:39 CDT
 - Summary: Added an artifact segmentation contract so long OCR, transcript, and caption payloads are deterministically chunked into retrieval segments with explicit overlap and stable offsets instead of being treated as one useless blob.
-- Commit: `PENDING`
+- Commit: `7fbbaa4` `feature: add artifact segmentation contract`
