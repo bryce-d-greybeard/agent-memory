@@ -54,4 +54,4 @@
 
 ## 2026-04-22 19:17 CDT
 - Summary: Added a canonical artifact contract for media attachments so images and other blobs have an explicit truth-bearing metadata model with stable identity, storage reference, media type, and content hash instead of being flattened into text-only assumptions.
-- Commit: `PENDING`
+- Commit: `7781c2f` `feature: add artifact contract`
