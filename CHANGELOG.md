@@ -75,3 +75,7 @@
 ## 2026-04-22 19:46 CDT
 - Summary: Added live embedded-Postgres group persistence operations and an integration round-trip for retrieval groups plus memberships, so grouped retrieval now has more than just schema and contract theater behind it.
 - Commit: `ba8a87b` `feature: add group persistence round-trip`
+
+## 2026-04-22 19:51 CDT
+- Summary: Extended live embedded-Postgres group persistence to include group bridges and verified a full round-trip for groups, memberships, and bridges, so frontier-expansion structure now has real storage behavior instead of stopping at isolated groups.
+- Commit: `PENDING`

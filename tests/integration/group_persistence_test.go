@@ -9,7 +9,7 @@ import (
 	"agent-memory/internal/store"
 )
 
-func TestPostgresExecutorRoundTripsGroupsAndMemberships(t *testing.T) {
+func TestPostgresExecutorRoundTripsGroupsMembershipsAndBridges(t *testing.T) {
 	if os.Geteuid() == 0 {
 		t.Skip("embedded postgres initdb cannot run as root")
 	}
@@ -34,12 +34,20 @@ func TestPostgresExecutorRoundTripsGroupsAndMemberships(t *testing.T) {
 	}
 
 	group := retrieval.Group{ID: "group-1", Label: "project alpha", Kind: "project", CentroidRef: "seg-1"}
+	group2 := retrieval.Group{ID: "group-2", Label: "project beta", Kind: "project", CentroidRef: "seg-2"}
 	if err := repo.InsertGroup(group); err != nil {
 		t.Fatalf("expected group insert, got %v", err)
+	}
+	if err := repo.InsertGroup(group2); err != nil {
+		t.Fatalf("expected second group insert, got %v", err)
 	}
 	membership := retrieval.GroupMembership{GroupID: "group-1", RecordID: "rec-1", Role: "anchor"}
 	if err := repo.InsertGroupMembership(membership); err != nil {
 		t.Fatalf("expected group membership insert, got %v", err)
+	}
+	bridge := retrieval.GroupBridge{FromGroupID: "group-1", ToGroupID: "group-2", Reason: "semantic-neighbor", Weight: 0.75}
+	if err := repo.InsertGroupBridge(bridge); err != nil {
+		t.Fatalf("expected group bridge insert, got %v", err)
 	}
 
 	loadedGroup, err := repo.LoadGroup("group-1")
@@ -56,5 +64,13 @@ func TestPostgresExecutorRoundTripsGroupsAndMemberships(t *testing.T) {
 	}
 	if len(memberships) != 1 || memberships[0].Role != "anchor" {
 		t.Fatalf("unexpected memberships %#v", memberships)
+	}
+
+	bridges, err := repo.LoadGroupBridges("group-1")
+	if err != nil {
+		t.Fatalf("expected bridge load, got %v", err)
+	}
+	if len(bridges) != 1 || bridges[0].ToGroupID != "group-2" || bridges[0].Weight != 0.75 {
+		t.Fatalf("unexpected bridges %#v", bridges)
 	}
 }
