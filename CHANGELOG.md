@@ -74,4 +74,4 @@
 
 ## 2026-04-22 19:46 CDT
 - Summary: Added live embedded-Postgres group persistence operations and an integration round-trip for retrieval groups plus memberships, so grouped retrieval now has more than just schema and contract theater behind it.
-- Commit: `PENDING`
+- Commit: `ba8a87b` `feature: add group persistence round-trip`
