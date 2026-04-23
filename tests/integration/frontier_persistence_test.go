@@ -39,6 +39,12 @@ func TestPostgresExecutorBuildsFrontierFromStoredGroupsAndBridges(t *testing.T) 
 	if err := repo.InsertGroup(retrieval.Group{ID: "group-2", Label: "project beta", Kind: "project", CentroidRef: "seg-2"}); err != nil {
 		t.Fatalf("expected group insert, got %v", err)
 	}
+	if err := repo.InsertGroupMembership(retrieval.GroupMembership{GroupID: "group-1", RecordID: "rec-1", Role: "anchor"}); err != nil {
+		t.Fatalf("expected membership insert, got %v", err)
+	}
+	if err := repo.InsertGroupMembership(retrieval.GroupMembership{GroupID: "group-1", RecordID: "rec-2", Role: "support"}); err != nil {
+		t.Fatalf("expected membership insert, got %v", err)
+	}
 	if err := repo.InsertGroupBridge(retrieval.GroupBridge{FromGroupID: "group-1", ToGroupID: "group-2", Reason: "semantic-neighbor", Weight: 0.75}); err != nil {
 		t.Fatalf("expected bridge insert, got %v", err)
 	}
@@ -55,5 +61,19 @@ func TestPostgresExecutorBuildsFrontierFromStoredGroupsAndBridges(t *testing.T) 
 	}
 	if frontier[1].CandidateID != "group-2" || frontier[1].TotalScore != 1.45 {
 		t.Fatalf("unexpected bridge frontier %#v", frontier[1])
+	}
+
+	refined, err := repo.RefineFrontierToMemberships("group-1", 0.6, 0.1)
+	if err != nil {
+		t.Fatalf("expected frontier refinement, got %v", err)
+	}
+	if len(refined) != 2 {
+		t.Fatalf("expected 2 refined entries, got %#v", refined)
+	}
+	if refined[0].CandidateID != "rec-1" || refined[0].Stage != retrieval.StageFineRank || refined[0].TotalScore != 1.7 {
+		t.Fatalf("unexpected anchor refinement %#v", refined[0])
+	}
+	if refined[1].CandidateID != "rec-2" || refined[1].TotalScore != 1.2 {
+		t.Fatalf("unexpected support refinement %#v", refined[1])
 	}
 }

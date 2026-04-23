@@ -83,3 +83,7 @@
 ## 2026-04-22 20:09 CDT
 - Summary: Added a first frontier persistence slice that builds frontier entries from stored groups and bridges under embedded Postgres, so coarse-to-fine expansion now has a real store-backed execution path instead of living purely as a scoring contract.
 - Commit: `6158bbe` `feature: add frontier persistence slice`
+
+## 2026-04-22 20:25 CDT
+- Summary: Added a first frontier refinement slice that resolves stored group memberships into fine-rank candidate entries with explicit role-sensitive structural scoring, so coarse group expansion can now narrow toward record-level retrieval outputs.
+- Commit: `PENDING`

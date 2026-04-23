@@ -32,3 +32,27 @@ func (r Repository) BuildFrontier(groupID string, vectorScore, recencyScore floa
 	}
 	return entries, nil
 }
+
+func (r Repository) RefineFrontierToMemberships(groupID string, vectorScore, recencyScore float64) ([]retrieval.FrontierEntry, error) {
+	memberships, err := r.LoadGroupMemberships(groupID)
+	if err != nil {
+		return nil, err
+	}
+	entries := make([]retrieval.FrontierEntry, 0, len(memberships))
+	for _, membership := range memberships {
+		structural := 0.5
+		if membership.Role == "anchor" {
+			structural = 1.0
+		}
+		entry := retrieval.FrontierEntry{
+			CandidateID:     membership.RecordID,
+			Stage:           retrieval.StageFineRank,
+			VectorScore:     vectorScore,
+			StructuralScore: structural,
+			RecencyScore:    recencyScore,
+		}
+		entry.TotalScore = retrieval.ComputeTotalScore(entry)
+		entries = append(entries, entry)
+	}
+	return entries, nil
+}
