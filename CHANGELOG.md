@@ -66,4 +66,4 @@
 
 ## 2026-04-22 19:35 CDT
 - Summary: Reviewed and cleaned up the artifact slice by tightening backreference checks, requiring canonical record validation in the artifact indexing path, and splitting deterministic artifact-view text rendering into an explicit helper so media indexing is less sloppy and easier to reason about.
-- Commit: `PENDING`
+- Commit: `ba8f74e` `fix: tighten artifact indexing cleanup`
