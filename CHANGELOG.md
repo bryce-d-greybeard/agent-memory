@@ -82,4 +82,4 @@
 
 ## 2026-04-22 20:09 CDT
 - Summary: Added a first frontier persistence slice that builds frontier entries from stored groups and bridges under embedded Postgres, so coarse-to-fine expansion now has a real store-backed execution path instead of living purely as a scoring contract.
-- Commit: `PENDING`
+- Commit: `6158bbe` `feature: add frontier persistence slice`
