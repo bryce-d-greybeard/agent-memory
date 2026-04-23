@@ -86,4 +86,4 @@
 
 ## 2026-04-22 20:25 CDT
 - Summary: Added a first frontier refinement slice that resolves stored group memberships into fine-rank candidate entries with explicit role-sensitive structural scoring, so coarse group expansion can now narrow toward record-level retrieval outputs.
-- Commit: `PENDING`
+- Commit: `d99cd79` `feature: add frontier refinement slice`
