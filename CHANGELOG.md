@@ -51,3 +51,7 @@
 ## 2026-04-22 18:35 CDT
 - Summary: Added a deterministic vector indexing pipeline contract that renders derived text, hashes it, attaches embedding model/provider/version metadata, and emits validated vector index rows so reindexing and staleness decisions have a real mechanism instead of guesswork.
 - Commit: `e0c3cf9` `feature: add vector indexing pipeline contract`
+
+## 2026-04-22 19:17 CDT
+- Summary: Added a canonical artifact contract for media attachments so images and other blobs have an explicit truth-bearing metadata model with stable identity, storage reference, media type, and content hash instead of being flattened into text-only assumptions.
+- Commit: `PENDING`

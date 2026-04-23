@@ -60,6 +60,7 @@ See:
 - `rewrite/adrs/`
 - `CHANGELOG.md`
 - `docs/contracts/vector-index-contract.md`
+- `docs/contracts/artifact-contract.md`
 
 ## Immediate Rewrite Priorities
 
